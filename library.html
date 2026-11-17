@@ -2,300 +2,110 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF Library — Past Papers & Notes — EduVille</title>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="EduVille">
-  <meta property="og:title" content="PDF Library — EduVille">
-  <meta property="og:description" content="Search free past papers, mark schemes and revision notes for ZIMSEC and Cambridge A-Level and O-Level on EduVille.">
-  <meta property="og:url" content="https://eduvillelearning.africa/library.html">
-  <meta property="og:image" content="https://eduvillelearning.africa/assets/images/hero-bg.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Library — Past Papers, Notes & Resources | EduVille</title>
+  <meta name="description" content="Explore free ZIMSEC, Cambridge and BEC past papers, mark schemes, revision notes and study resources on EduVille.">
+  <meta name="theme-color" content="#10152b">
   <link rel="canonical" href="https://eduvillelearning.africa/library.html">
-  <meta name="description" content="Search free past papers, mark schemes and revision notes for ZIMSEC and Cambridge A-Level and O-Level on EduVille.">
-  <meta name="theme-color" content="#0d1117">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/nav.css">
-  <link rel="stylesheet" href="assets/css/groups.css">
   <link rel="stylesheet" href="assets/css/library.css">
-  <link rel="stylesheet" href="assets/css/fast.css">
-
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    /* Filter chips */
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.5rem 0;
-      margin-bottom: 1rem;
-      scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-default);
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-    .filter-chip:hover {
-      border-color: var(--gold);
-      color: var(--text-primary);
-    }
-    .filter-chip.active {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #fff;
-    }
-
-    /* Video card */
-    .video-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-default);
-      border-radius: var(--r-md);
-      overflow: hidden;
-      transition: all 0.25s ease;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-    }
-    .video-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      text-decoration: none;
-    }
-
-    .video-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, var(--edu-blue-dark), var(--edu-blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .video-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .video-play-icon {
-      width: 56px;
-      height: 56px;
-      background: rgba(251, 191, 36, 0.95);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      color: var(--edu-blue-dark);
-      position: absolute;
-      transition: transform 0.25s ease;
-    }
-
-    .video-card:hover .video-play-icon {
-      transform: scale(1.15);
-    }
-
-    .video-duration {
-      position: absolute;
-      bottom: 0.5rem;
-      right: 0.5rem;
-      background: rgba(0, 0, 0, 0.85);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .video-body {
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      flex: 1;
-    }
-
-    .video-title {
-      color: var(--text-bright);
-      font-family: var(--font-head);
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 0;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .video-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .video-course-badge {
-      color: var(--edu-blue-light);
-      font-weight: 500;
-    }
-
-    .video-author {
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      margin-top: auto;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border-muted);
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    /* Skeleton */
-    .skeleton-video {
-      background: var(--bg-secondary);
-      border-radius: var(--r-md);
-      border: 1px solid var(--border-default);
-      aspect-ratio: 4 / 3;
-      animation: pulse 1.5s infinite;
-    }
-  </style>
 </head>
-<body>
-
+<body class="ev-library-page">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- NAVBAR -->
-  <nav class="navbar" aria-label="Main">
+  <nav class="navbar" aria-label="Main navigation">
     <a href="index.html" class="logo">
       <img src="assets/images/logo-icon.png" alt="EduVille" class="logo-img" onerror="this.style.display='none'">
       <span class="logo-text">Edu<span class="gold">Ville</span></span>
     </a>
-
-    <label class="search-wrap">
-      <span class="sr-only">Search</span>
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" id="video-search" placeholder="Search videos...">
-    </label>
-
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="courses.html">Courses</a></li>
-      <li><a href="videos.html" class="active">Videos</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li><a href="login.html" class="btn-login">🔐 Login</a></li>
-      <li><a href="profile.html" class="avatar-link" aria-label="Profile">👤</a></li>
+      <li><a href="resources.html">Past Papers</a></li>
+      <li><a href="library.html" class="active">Library</a></li>
+      <li><a href="login.html" class="btn-login">Login</a></li>
     </ul>
   </nav>
+  <div class="motto-bar">Learn. Practise. Achieve.</div>
 
-  <div class="motto-bar">✨ Commit to Your Future ✨</div>
-
-  <!-- MAIN CONTENT -->
-  <div class="layout-no-sidebar">
-    <main class="main-feed" id="main">
-      <section class="hero hero-sm">
-        <h1>📄 PDF <span class="gold">Library</span></h1>
-        <p>Search past papers, mark schemes and notes. Try “organic chemistry”, “mechanics” or “2023”.</p>
-      </section>
-      <section style="max-width:760px;margin:0 auto">
-        <input id="lib-input" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search PDFs…" aria-label="Search PDF library">
-        <div class="lib-bar">
-          <select id="lib-subject" aria-label="Subject"><option value="">All subjects</option></select>
-          <select id="lib-level" aria-label="Level"><option value="">All levels</option></select>
-          <select id="lib-year" aria-label="Year"><option value="">Any year</option></select>
-          <select id="lib-kind" aria-label="Type"><option value="">All types</option><option>Past paper</option><option>Mark scheme</option><option>Notes / resource</option></select>
+  <main id="main" class="ev-library">
+    <section class="ev-library-hero">
+      <div class="ev-hero-copy">
+        <span class="ev-kicker"><span class="ev-kicker-dot"></span> THE EDUVILLE RESOURCE HUB</span>
+        <h1>Your next breakthrough<br><span>starts here.</span></h1>
+        <p>Find past examination papers, mark schemes, revision notes and learning resources — all in one place.</p>
+        <div class="ev-curriculum-pills" aria-label="Supported curricula">
+          <span>ZIMSEC</span><span>Cambridge</span><span>BEC</span><span>O-Level</span><span>A-Level</span>
         </div>
-        <p class="text-muted" id="lib-status" role="status" style="margin:.5rem 0">Loading library…</p>
-        <div id="lib-results"></div>
-      </section>
-    </main>
-  </div>
+      </div>
+      <div class="ev-hero-art" aria-hidden="true">
+        <div class="ev-art-orbit ev-orbit-one"></div><div class="ev-art-orbit ev-orbit-two"></div>
+        <div class="ev-art-sheet"><span>EDUVILLE</span><b>Study smarter.</b><i>PDF · NOTES · PAPERS</i></div>
+        <div class="ev-art-float ev-float-top">✦ Learn</div><div class="ev-art-float ev-float-bottom">✓ Prepare</div>
+      </div>
+    </section>
 
-  <!-- In-page PDF reader -->
+    <section class="ev-library-content" aria-label="Find learning resources">
+      <div class="ev-section-heading">
+        <div><span class="ev-section-kicker">EXPLORE THE COLLECTION</span><h2>Find your study material</h2></div>
+        <p>Search by topic, subject, exam type or year.</p>
+      </div>
+
+      <div class="ev-search-panel">
+        <label class="ev-search-box" for="lib-input"><span aria-hidden="true">⌕</span>
+          <input id="lib-input" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Try “A-Level Physics”, “organic chemistry” or “2023”">
+          <kbd>/</kbd>
+        </label>
+        <div class="ev-filter-grid">
+          <label><span>Subject</span><select id="lib-subject" aria-label="Filter by subject"><option value="">All subjects</option></select></label>
+          <label><span>Study level</span><select id="lib-level" aria-label="Filter by study level"><option value="">All levels</option></select></label>
+          <label><span>Year</span><select id="lib-year" aria-label="Filter by year"><option value="">Any year</option></select></label>
+          <label><span>Resource type</span><select id="lib-kind" aria-label="Filter by resource type"><option value="">All resources</option><option>Past paper</option><option>Mark scheme</option><option>Notes / resource</option></select></label>
+        </div>
+        <div class="ev-filter-bottom"><span id="lib-status" role="status" aria-live="polite">Loading resources…</span><button type="button" id="lib-reset" class="ev-reset">Reset filters ↺</button></div>
+      </div>
+
+      <div class="ev-quick-links" aria-label="Popular searches">
+        <span>Popular:</span>
+        <button type="button" data-query="Mathematics">Mathematics</button>
+        <button type="button" data-query="Physics">Physics</button>
+        <button type="button" data-query="Chemistry">Chemistry</button>
+        <button type="button" data-query="Biology">Biology</button>
+        <button type="button" data-query="Mark scheme">Mark schemes</button>
+      </div>
+
+      <div class="ev-results-heading"><h2>Available resources</h2><span>Choose a resource to read or save</span></div>
+      <div id="lib-results" class="ev-resource-grid"></div>
+    </section>
+
+    <section class="ev-library-cta">
+      <div><span class="ev-section-kicker">KEEP MOVING FORWARD</span><h2>Small steps. Strong results.</h2><p>Make a study plan, practise consistently and use every paper as a chance to improve.</p></div>
+      <a href="courses.html">Explore courses <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
   <section class="pdf-reader" id="pdf-reader" role="dialog" aria-modal="true" aria-labelledby="pdf-reader-title" aria-hidden="true" hidden>
     <div class="pdf-reader__panel">
-      <header class="pdf-reader__header">
-        <div class="pdf-reader__heading">
-          <span class="pdf-reader__eyebrow">EDUVILLE DOCUMENT READER</span>
-          <h2 id="pdf-reader-title">Reading PDF</h2>
-        </div>
-        <button type="button" class="pdf-reader__close" id="pdf-reader-close" aria-label="Close PDF reader">×</button>
-      </header>
+      <header class="pdf-reader__header"><div class="pdf-reader__heading"><span class="pdf-reader__eyebrow">EDUVILLE DOCUMENT READER</span><h2 id="pdf-reader-title">Reading PDF</h2></div><button type="button" class="pdf-reader__close" id="pdf-reader-close" aria-label="Close PDF reader">×</button></header>
       <div class="pdf-reader__toolbar" aria-label="PDF controls">
-        <div class="pdf-reader__page-controls">
-          <button type="button" id="pdf-prev" disabled aria-label="Previous page">‹</button>
-          <label for="pdf-page-number" class="sr-only">Page number</label>
-          <input id="pdf-page-number" type="number" min="1" value="1" inputmode="numeric">
-          <span class="pdf-reader__page-total">of <span id="pdf-page-count">—</span></span>
-          <button type="button" id="pdf-next" disabled aria-label="Next page">›</button>
-        </div>
-        <div class="pdf-reader__zoom-controls">
-          <button type="button" id="pdf-zoom-out" aria-label="Zoom out">−</button>
-          <span id="pdf-zoom-value">100%</span>
-          <button type="button" id="pdf-zoom-in" aria-label="Zoom in">+</button>
-        </div>
+        <div class="pdf-reader__page-controls"><button type="button" id="pdf-prev" disabled aria-label="Previous page">‹</button><label for="pdf-page-number" class="sr-only">Page number</label><input id="pdf-page-number" type="number" min="1" value="1" inputmode="numeric"><span class="pdf-reader__page-total">of <span id="pdf-page-count">—</span></span><button type="button" id="pdf-next" disabled aria-label="Next page">›</button></div>
+        <div class="pdf-reader__zoom-controls"><button type="button" id="pdf-zoom-out" aria-label="Zoom out">−</button><span id="pdf-zoom-value">100%</span><button type="button" id="pdf-zoom-in" aria-label="Zoom in">+</button></div>
         <a id="pdf-open-new" class="pdf-reader__open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
       </div>
       <p class="pdf-reader__status" id="pdf-reader-status" role="status">Preparing document…</p>
-      <div class="pdf-reader__stage" id="pdf-reader-stage">
-        <canvas id="pdf-page-canvas" aria-label="PDF page"></canvas>
-      </div>
-      <p class="pdf-reader__footnote">For best results, use the zoom controls or open the PDF in a new tab. Some documents may take a moment to load.</p>
+      <div class="pdf-reader__stage" id="pdf-reader-stage"><canvas id="pdf-page-canvas" aria-label="PDF page"></canvas></div>
+      <p class="pdf-reader__footnote">Use the page and zoom controls, or open the original PDF in a new tab if it does not load.</p>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-content">
-      <div>
-        <h3>Edu<span class="gold">Ville</span></h3>
-        <p class="motto"><em>"Commit to Your Future"</em></p>
-        <p>Learn. Build. Share. Together.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="courses.html">Courses</a>
-        <a href="videos.html">Videos</a>
-        <a href="notes.html">Notes</a>
-        <a href="resources.html">Past Papers</a>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="mailto:ttaroiwa@gmail.com">ttaroiwa@gmail.com</a>
-        <a href="mailto:edmoretaroiwa@gmail.com">edmoretaroiwa@gmail.com</a>
-        <a href="tel:+267787279982">+267 78 727 9982</a>
-        <a href="tel:+263788923710">+263 78 892 3710</a>
-      </div>
-    </div>
-    <p class="copyright">© 2026 EduVille. Commit to Your Future.</p>
-  </footer>
+  <footer><div class="footer-content"><div><h3>Edu<span class="gold">Ville</span></h3><p class="motto"><em>Learn. Practise. Achieve.</em></p><p>Free learning resources for students across Africa.</p></div><div><h4>Explore</h4><a href="courses.html">Courses</a><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="resources.html">Past Papers</a></div><div><h4>Contact</h4><a href="mailto:ttaroiwa@gmail.com">Contact EduVille</a></div></div><p class="copyright">© 2026 EduVille. Learn. Practise. Achieve.</p></footer>
 
   <script src="assets/js/nav.js"></script>
   <script src="assets/js/config.js"></script>
