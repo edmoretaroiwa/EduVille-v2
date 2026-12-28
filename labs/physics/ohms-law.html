@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ohm's Law Experiment | EduVille</title>
+
+    <link rel="stylesheet" href="../../assets/css/virtual-labs.css">
+    <script src="../../assets/js/ohms-law.js" defer></script>
+</head>
+
+<body>
+
+<header class="lab-header">
+    <a href="../../virtual-labs.html" class="brand">
+        EduVille<span>Labs</span>
+    </a>
+
+    <a href="../../virtual-labs.html" class="back-link">
+        ← All Laboratories
+    </a>
+</header>
+
+<main class="experiment-container">
+
+    <p class="eyebrow">PHYSICS LABORATORY</p>
+
+    <h1>Ohm's Law Experiment</h1>
+
+    <p class="experiment-note">
+        Investigate how voltage, current and resistance are related
+        in an electrical circuit.
+    </p>
+
+    <section class="experiment-panel">
+        <h2>Experiment objectives</h2>
+
+        <ul>
+            <li>Construct a simple electrical circuit.</li>
+            <li>Investigate the relationship between voltage and current.</li>
+            <li>Verify Ohm's Law.</li>
+            <li>Record and analyse experimental readings.</li>
+        </ul>
+    </section>
+
+    <section class="experiment-panel">
+        <h2>Apparatus</h2>
+
+        <p>
+            Battery, resistor, connecting wires, ammeter and voltmeter.
+        </p>
+
+        <p class="experiment-note">
+            Simulation note: This initial version uses an ideal circuit
+            model with a fixed resistance and adjustable supply voltage.
+        </p>
+    </section>
+
+    <section class="experiment-panel">
+
+        <h2>1. Adjust the circuit</h2>
+
+        <div class="control-group">
+            <label for="voltage">
+                <span>Supply voltage</span>
+                <strong><span id="voltageValue">2.0</span> V</strong>
+            </label>
+
+            <input
+                type="range"
+                id="voltage"
+                min="1"
+                max="12"
+                step="0.5"
+                value="2">
+        </div>
+
+        <div class="control-group">
+            <label for="resistance">
+                <span>Resistance</span>
+                <strong><span id="resistanceValue">10</span> Ω</strong>
+            </label>
+
+            <input
+                type="range"
+                id="resistance"
+                min="1"
+                max="100"
+                step="1"
+                value="10">
+        </div>
+
+        <div class="circuit">
+
+            <svg viewBox="0 0 600 260"
+                 role="img"
+                 aria-label="Electrical circuit with battery, ammeter, resistor and voltmeter">
+
+                <!-- Connecting wires -->
+                <g stroke="#35c8ff"
+                   stroke-width="4"
+                   fill="none">
+
+                    <path d="M100 70 H210"/>
+                    <path d="M260 70 H430"/>
+                    <path d="M480 70 H530 V200 H100 V70"/>
+
+                    <!-- Voltmeter parallel connection -->
+                    <path d="M320 70 V125"/>
+                    <path d="M320 175 V200"/>
+                    <path d="M430 70 V125"/>
+                    <path d="M430 175 V200"/>
+
+                </g>
+
+                <!-- Battery -->
+                <g stroke="white" stroke-width="4">
+                    <path d="M85 115 V155"/>
+                    <path d="M100 100 V170"/>
+                </g>
+
+                <text x="70" y="95" fill="white" font-size="13">
+                    Battery
+                </text>
+
+                <!-- Ammeter -->
+                <circle cx="235" cy="70" r="25"
+                        stroke="#795cff"
+                        stroke-width="3"
+                        fill="#111a2b"/>
+
+                <text x="235" y="76"
+                      text-anchor="middle"
+                      fill="white"
+                      font-size="17">A</text>
+
+                <!-- Resistor -->
+                <rect x="430" y="52"
+                      width="50" height="36"
+                      rx="4"
+                      fill="#795cff"/>
+
+                <text x="455" y="45"
+                      text-anchor="middle"
+                      fill="white"
+                      font-size="13">R</text>
+
+                <!-- Voltmeter -->
+                <circle cx="375" cy="150" r="25"
+                        stroke="#35c8ff"
+                        stroke-width="3"
+                        fill="#111a2b"/>
+
+                <text x="375" y="156"
+                      text-anchor="middle"
+                      fill="white"
+                      font-size="17">V</text>
+
+                <text x="300" y="245"
+                      fill="#a7b1c5"
+                      font-size="13">
+                    Simplified circuit diagram
+                </text>
+
+            </svg>
+
+        </div>
+
+        <p class="experiment-note">
+            The ammeter is connected in series and the voltmeter
+            is connected in parallel across the resistor.
+        </p>
+
+    </section>
+
+    <section class="experiment-panel">
+
+        <h2>2. Live instrument readings</h2>
+
+        <div class="readings">
+
+            <div class="reading">
+                <p>Voltage</p>
+                <strong id="voltageReading">2.00 V</strong>
+            </div>
+
+            <div class="reading">
+                <p>Current</p>
+                <strong id="currentReading">0.20 A</strong>
+            </div>
+
+            <div class="reading">
+                <p>Resistance</p>
+                <strong id="resistanceReading">10 Ω</strong>
+            </div>
+
+        </div>
+
+        <p id="calculation" class="experiment-note">
+            I = V / R = 2 / 10 = 0.20 A
+        </p>
+
+    </section>
+
+    <section class="experiment-panel">
+
+        <h2>3. Record your results</h2>
+
+        <p class="experiment-note">
+            Adjust the voltage and record each reading.
+            Keep the resistance constant when investigating
+            the relationship between voltage and current.
+        </p>
+
+        <button class="action-button" id="recordButton">
+            Record Reading
+        </button>
+
+        <button class="action-button secondary" id="resetButton">
+            Reset Results
+        </button>
+
+        <table class="results-table">
+
+            <thead>
+                <tr>
+                    <th>Voltage (V)</th>
+                    <th>Current (A)</th>
+                    <th>Resistance (Ω)</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultsBody">
+                <tr>
+                    <td colspan="3">No readings recorded yet.</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <section class="experiment-panel">
+
+        <h2>4. Test your understanding</h2>
+
+        <p>
+            If a resistor has a resistance of 20 Ω and a potential
+            difference of 10 V is applied across it, what current
+            flows through the resistor?
+        </p>
+
+        <p class="experiment-note">
+            Use the formula I = V / R.
+        </p>
+
+        <div class="control-group">
+            <label for="answer">Your answer (A)</label>
+
+            <input
+                type="number"
+                id="answer"
+                step="0.01"
+                placeholder="Enter your answer">
+        </div>
+
+        <button class="action-button" id="checkAnswer">
+            Check Answer
+        </button>
+
+        <p id="feedback" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>EduVille Virtual Labs · Physics</p>
+</footer>
+
+</body>
+</html>
